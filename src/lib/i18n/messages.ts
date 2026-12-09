@@ -38,6 +38,7 @@ export interface LocaleMessages {
     type: string;
     sortBy: string;
     noResults: string;
+    resultCount: (shown: number, total: number) => string;
     abstract: string;
     expandAbstract: string;
     collapseAbstract: string;
@@ -45,6 +46,7 @@ export interface LocaleMessages {
     paperPending: string;
     accepted: string;
     bibtex: string;
+    bibtexPending: string;
     code: string;
     correspondingAuthor: string;
   };
@@ -95,6 +97,7 @@ const en: LocaleMessages = {
     type: 'Type',
     sortBy: 'Sort by',
     noResults: 'No publications found matching your criteria.',
+    resultCount: (shown, total) => `Showing ${shown} of ${total} publications`,
     abstract: 'Abstract',
     expandAbstract: 'Expand abstract',
     collapseAbstract: 'Collapse abstract',
@@ -102,6 +105,7 @@ const en: LocaleMessages = {
     paperPending: 'Original Paper (forthcoming)',
     accepted: 'Accepted',
     bibtex: 'BibTeX',
+    bibtexPending: 'BibTeX (pending)',
     code: 'Code',
     correspondingAuthor: '* Corresponding author',
   },
@@ -152,6 +156,7 @@ const zh: LocaleMessages = {
     type: '类型',
     sortBy: '排序方式',
     noResults: '没有找到符合条件的论文。',
+    resultCount: (shown, total) => `当前显示 ${shown} 篇，共 ${total} 篇`,
     abstract: '摘要',
     expandAbstract: '展开摘要',
     collapseAbstract: '收起摘要',
@@ -159,6 +164,7 @@ const zh: LocaleMessages = {
     paperPending: '原文链接（待上线）',
     accepted: '已录用',
     bibtex: 'BibTeX',
+    bibtexPending: 'BibTeX（待定）',
     code: '代码',
     correspondingAuthor: '* 通讯作者',
   },

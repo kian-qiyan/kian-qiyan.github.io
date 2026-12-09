@@ -16,6 +16,11 @@ source = "bio.md"
 title = "关于我"
 
 [[sections]]
+id = "news"
+type = "list"
+source = "news.toml"
+
+[[sections]]
 id = "featured_publications"
 type = "publications"
 title = "代表性论文"

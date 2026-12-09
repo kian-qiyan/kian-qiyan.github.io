@@ -53,6 +53,7 @@ export function parseBibTeX(bibtexContent: string, locale?: string): Publication
 
     // Determine type
     const type = typeMapping[entry.entryType.toLowerCase()] || 'journal';
+    const status = tags.pubstate === 'inpress' ? 'accepted' : 'published';
 
     // Parse tags/keywords
     const keywords = tags.keywords?.split(',').map((k: string) => k.trim()) || [];
@@ -75,7 +76,7 @@ export function parseBibTeX(bibtexContent: string, locale?: string): Publication
       year,
       month: monthMapping[tags.month?.toLowerCase()] ? String(month) : tags.month,
       type,
-      status: tags.pubstate === 'inpress' ? 'accepted' : 'published',
+      status,
       tags: keywords,
       keywords,
       researchArea: detectResearchArea(tags.title, keywords),
@@ -106,7 +107,7 @@ export function parseBibTeX(bibtexContent: string, locale?: string): Publication
       preview,
 
       // Store original BibTeX (excluding custom fields)
-      bibtex: reconstructBibTeX(entry, [
+      bibtex: status === 'accepted' ? undefined : reconstructBibTeX(entry, [
         'selected',
         'selected_order',
         'highly_cited',

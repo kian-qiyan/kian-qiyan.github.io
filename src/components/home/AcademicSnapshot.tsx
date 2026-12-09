@@ -19,7 +19,7 @@ export default function AcademicSnapshot({ scholarUrl }: AcademicSnapshotProps) 
 
   const metrics = [
     {
-      value: '14',
+      value: '15',
       label: isChinese ? '论文' : 'Publications',
       icon: DocumentTextIcon,
       color: 'text-sky-600 dark:text-sky-400',
@@ -28,7 +28,7 @@ export default function AcademicSnapshot({ scholarUrl }: AcademicSnapshotProps) 
       border: 'border-sky-100 dark:border-sky-900/60',
     },
     {
-      value: '556',
+      value: '614',
       label: isChinese ? '引用次数' : 'Citations',
       icon: LinkIcon,
       color: 'text-violet-600 dark:text-violet-400',
@@ -37,7 +37,7 @@ export default function AcademicSnapshot({ scholarUrl }: AcademicSnapshotProps) 
       border: 'border-violet-100 dark:border-violet-900/60',
     },
     {
-      value: '8',
+      value: '9',
       label: 'h-index',
       icon: ChartBarSquareIcon,
       color: 'text-amber-600 dark:text-amber-400',
@@ -46,7 +46,7 @@ export default function AcademicSnapshot({ scholarUrl }: AcademicSnapshotProps) 
       border: 'border-amber-100 dark:border-amber-900/60',
     },
     {
-      value: '7',
+      value: '9',
       label: 'i10-index',
       icon: TrophyIcon,
       color: 'text-emerald-600 dark:text-emerald-400',

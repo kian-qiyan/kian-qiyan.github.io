@@ -282,6 +282,9 @@ export default function PublicationsList({ config, publications, embedded = fals
                         </div>
                     </div>
                 </div>
+                <p role="status" className="text-sm tabular-nums text-neutral-600 dark:text-neutral-400">
+                    {messages.publications.resultCount(filteredPublications.length, publications.length)}
+                </p>
             </div>
 
             {/* Publications Grid */}
@@ -412,7 +415,7 @@ export default function PublicationsList({ config, publications, embedded = fals
                                                     {messages.publications.code}
                                                 </a>
                                             )}
-                                            {pub.bibtex && (
+                                            {pub.bibtex ? (
                                                 <button
                                                     onClick={() => setExpandedBibtexId(expandedBibtexId === pub.id ? null : pub.id)}
                                                     className={cn(
@@ -425,6 +428,10 @@ export default function PublicationsList({ config, publications, embedded = fals
                                                     <BookOpenIcon className="mr-1.5 h-3 w-3" />
                                                     {messages.publications.bibtex}
                                                 </button>
+                                            ) : pub.status === 'accepted' && (
+                                                <span className="rounded-md bg-neutral-100 px-3 py-1 text-xs font-medium text-neutral-500 dark:bg-neutral-800 dark:text-neutral-400">
+                                                    {messages.publications.bibtexPending}
+                                                </span>
                                             )}
                                         </div>
                                         <PublicationBadges publication={pub} className="sm:justify-end" />
