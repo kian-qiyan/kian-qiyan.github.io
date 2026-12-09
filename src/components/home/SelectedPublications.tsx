@@ -95,6 +95,7 @@ export default function SelectedPublications({ publications, title, enableOnePag
                             {pub.journal || pub.conference}
                             {(pub.journal || pub.conference) && ' · '}
                             {pub.year}
+                            {pub.status === 'accepted' && ` · ${messages.publications.accepted}`}
                         </p>
                         {pub.description && (
                             <p className="text-sm text-neutral-500 dark:text-neutral-500 line-clamp-2">
@@ -118,7 +119,7 @@ export default function SelectedPublications({ publications, title, enableOnePag
                             ) : null}
                         </AnimatePresence>
                         <div className="mt-3 flex flex-wrap items-center gap-3 border-t border-neutral-200 pt-3 dark:border-neutral-700">
-                            {(pub.url || pub.doi) && (
+                            {(pub.url || pub.doi) ? (
                                 <a
                                     href={pub.url ?? `https://doi.org/${pub.doi}`}
                                     target="_blank"
@@ -128,6 +129,10 @@ export default function SelectedPublications({ publications, title, enableOnePag
                                     {messages.publications.originalPaper}
                                     <ArrowTopRightOnSquareIcon className="ml-1.5 h-3.5 w-3.5" />
                                 </a>
+                            ) : pub.status === 'accepted' && (
+                                <span className="text-xs font-semibold text-neutral-500 dark:text-neutral-400">
+                                    {messages.publications.paperPending}
+                                </span>
                             )}
                             <PublicationBadges
                                 publication={pub}

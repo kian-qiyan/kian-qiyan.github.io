@@ -20,4 +20,4 @@ id = "featured_publications"
 type = "publications"
 title = "Representative Publications"
 filter = "selected"
-limit = 5
+limit = 6

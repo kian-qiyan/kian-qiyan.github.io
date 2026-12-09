@@ -358,6 +358,7 @@ export default function PublicationsList({ config, publications, embedded = fals
                                         {pub.journal || pub.conference}
                                         {(pub.journal || pub.conference) && ' · '}
                                         {pub.year}
+                                        {pub.status === 'accepted' && ` · ${messages.publications.accepted}`}
                                     </p>
 
                                     {pub.description && (
@@ -386,7 +387,7 @@ export default function PublicationsList({ config, publications, embedded = fals
 
                                     <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                                         <div className="flex flex-wrap gap-2">
-                                            {(pub.url || pub.doi) && (
+                                            {(pub.url || pub.doi) ? (
                                                 <a
                                                     href={pub.url ?? `https://doi.org/${pub.doi}`}
                                                     target="_blank"
@@ -396,6 +397,10 @@ export default function PublicationsList({ config, publications, embedded = fals
                                                     <ArrowTopRightOnSquareIcon className="mr-1.5 h-3.5 w-3.5" />
                                                     {messages.publications.originalPaper}
                                                 </a>
+                                            ) : pub.status === 'accepted' && (
+                                                <span className="rounded-md bg-neutral-100 px-3 py-1 text-xs font-medium text-neutral-500 dark:bg-neutral-800 dark:text-neutral-400">
+                                                    {messages.publications.paperPending}
+                                                </span>
                                             )}
                                             {pub.code && (
                                                 <a

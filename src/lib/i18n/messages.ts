@@ -42,6 +42,8 @@ export interface LocaleMessages {
     expandAbstract: string;
     collapseAbstract: string;
     originalPaper: string;
+    paperPending: string;
+    accepted: string;
     bibtex: string;
     code: string;
     correspondingAuthor: string;
@@ -97,6 +99,8 @@ const en: LocaleMessages = {
     expandAbstract: 'Expand abstract',
     collapseAbstract: 'Collapse abstract',
     originalPaper: 'Original Paper',
+    paperPending: 'Original Paper (forthcoming)',
+    accepted: 'Accepted',
     bibtex: 'BibTeX',
     code: 'Code',
     correspondingAuthor: '* Corresponding author',
@@ -152,6 +156,8 @@ const zh: LocaleMessages = {
     expandAbstract: '展开摘要',
     collapseAbstract: '收起摘要',
     originalPaper: '原文链接',
+    paperPending: '原文链接（待上线）',
+    accepted: '已录用',
     bibtex: 'BibTeX',
     code: '代码',
     correspondingAuthor: '* 通讯作者',
